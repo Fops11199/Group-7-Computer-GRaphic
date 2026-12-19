@@ -33,7 +33,7 @@ The main algorithms are implemented in Python. Pixels are plotted manually; draw
 | `test_raster.py` | Tests raster drawing and animation behavior. |
 | `output/png/` | Generated PNG animation frames. |
 | `PSEUDOCODE.md` | Pseudocode for the implemented algorithms. |
-| `COME5101_Group7_Assignment_Documentation_Updated.docx` | Detailed assignment and Task 4 documentation. |
+| `COME5101_Group7_Assignment_Documentation_Final.docx` | Detailed assignment and Task 4 documentation. |
 
 ## 4. How the Animation Works
 
