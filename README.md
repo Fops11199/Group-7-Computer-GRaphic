@@ -34,8 +34,8 @@ The main algorithms are implemented in Python. Pixels are plotted manually; draw
 | `output/png/` | Generated PNG animation frames. |
 | `animations/` | Animated GIF and MP4 playback files. |
 | `PSEUDOCODE.md` | Pseudocode for the implemented algorithms. |
-| `COME5101_Task4_Documentation.docx` | Detailed Task 4 documentation. |
-| `Task4_Report_Section.docx` | Two-page Task 4 section for the group report. |
+| `COME5101_Task4_Documentation_WhiteBG.docx` | Detailed Task 4 documentation. |
+| `Task4_Report_Section_WhiteBG.docx` | Two-page Task 4 section for the group report. |
 
 ## 4. How the Animation Works
 
@@ -43,7 +43,7 @@ Points use homogeneous column coordinates, `[x, y, 1]`. In a product `A × B`, m
 
 The planet position uses `Mplanet = R(α) × T(Rp, 0)`. The moon uses `Mmoon = Mplanet × R(β) × T(Rm, 0)`. Including the planet matrix makes the moon orbit the planet as both travel around the Sun.
 
-The canvas uses a positive-up mathematical y-axis and converts coordinates when plotting into image rows. The Sun, planet, and moon use smooth solid-colour shading calculated per pixel, without surface patterns.
+The animation uses a white canvas. The mathematical y-axis is positive-up and coordinates are converted when plotting into image rows. The Sun, planet, and moon use smooth solid-colour shading calculated per pixel, without surface patterns.
 
 ## 5. Run the Project
 
@@ -95,3 +95,6 @@ All 16 tests passed on Python 3.14.0.
 | `test_shear` | PASS |
 | `test_singular_matrix_rejected` | PASS |
 | `test_translation` | PASS |
+
+
+

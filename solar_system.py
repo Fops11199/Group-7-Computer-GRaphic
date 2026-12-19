@@ -7,7 +7,7 @@ from raster import PixelCanvas
 
 WIDTH, HEIGHT = 640, 480
 FRAME_COUNT = 36
-BACKGROUND = (7, 10, 25)
+BACKGROUND = (255, 255, 255)
 SUN = (255, 174, 55)
 PLANET = (75, 145, 225)
 MOON = (188, 190, 195)
