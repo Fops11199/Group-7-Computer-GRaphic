@@ -32,8 +32,9 @@ The main algorithms are implemented in Python. Pixels are plotted manually; draw
 | `test_transformations.py` | Tests matrix and reflection behavior. |
 | `test_raster.py` | Tests raster drawing and animation behavior. |
 | `output/png/` | Generated PNG animation frames. |
+| `animations/` | Animated GIF and MP4 playback files. |
 | `PSEUDOCODE.md` | Pseudocode for the implemented algorithms. |
-| `COME5101_Group7_Assignment_Documentation_Final.docx` | Detailed assignment and Task 4 documentation. |
+| `COME5101_Group7_Assignment_Documentation_With_Images.docx` | Detailed assignment and Task 4 documentation. |
 
 ## 4. How the Animation Works
 
@@ -63,7 +64,7 @@ Generate the animation frames:
 py solar_system.py
 ```
 
-The animation creates 36 PNG frames by default under `output/png/`.
+The animation creates 36 PNG frames by default under `output/png/`. View the animation from `animations/solar_system.gif` or `animations/solar_system.mp4`.
 
 ## 6. Test Results
 
