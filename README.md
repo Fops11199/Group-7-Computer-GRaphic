@@ -19,7 +19,7 @@ The main algorithms are implemented in Python. Pixels are plotted manually; draw
 | Raster canvas | Plot pixels, draw ellipse outlines, and fill polygons. |
 | Reflection demo | Reflect `(4, 1)` across `y = x + 1`; the result is `(0, 5)`. |
 | Solar-system animation | Move a planet around the Sun and a moon around the planet. |
-| Image output | Save each frame as PPM and PNG. |
+| Image output | Save each frame as PNG. |
 
 ## 3. Project Files
 
@@ -31,7 +31,9 @@ The main algorithms are implemented in Python. Pixels are plotted manually; draw
 | `reflection_demo.py` | Runs the required reflection example. |
 | `test_transformations.py` | Tests matrix and reflection behavior. |
 | `test_raster.py` | Tests raster drawing and animation behavior. |
-| `output/` | Generated PPM and PNG frames. |
+| `output/png/` | Generated PNG animation frames. |
+| `PSEUDOCODE.md` | Pseudocode for the implemented algorithms. |
+| `COME5101_Group7_Assignment_Documentation_Updated.docx` | Detailed assignment and Task 4 documentation. |
 
 ## 4. How the Animation Works
 
@@ -39,7 +41,7 @@ Points use homogeneous column coordinates, `[x, y, 1]`. In a product `A × B`, m
 
 The planet position uses `Mplanet = R(α) × T(Rp, 0)`. The moon uses `Mmoon = Mplanet × R(β) × T(Rm, 0)`. Including the planet matrix makes the moon orbit the planet as both travel around the Sun.
 
-The canvas uses a positive-up mathematical y-axis and converts coordinates when plotting into image rows. Circles and filled bodies are drawn by the project’s own pixel algorithms.
+The canvas uses a positive-up mathematical y-axis and converts coordinates when plotting into image rows. The Sun, planet, and moon use smooth solid-colour shading calculated per pixel, without surface patterns.
 
 ## 5. Run the Project
 
@@ -61,7 +63,7 @@ Generate the animation frames:
 py solar_system.py
 ```
 
-The animation creates 36 frames by default under `output/ppm/` and `output/png/`.
+The animation creates 36 PNG frames by default under `output/png/`.
 
 ## 6. Test Results
 
@@ -91,4 +93,3 @@ All 16 tests passed on Python 3.14.0.
 | `test_shear` | PASS |
 | `test_singular_matrix_rejected` | PASS |
 | `test_translation` | PASS |
-

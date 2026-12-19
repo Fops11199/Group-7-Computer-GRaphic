@@ -1,6 +1,6 @@
 """36-frame hierarchical Sun-planet-moon animation using manual rasterisation."""
 from pathlib import Path
-import shutil
+import math
 
 from transformations import rotation, translation, multiply, apply_matrix
 from raster import PixelCanvas
@@ -8,25 +8,49 @@ from raster import PixelCanvas
 WIDTH, HEIGHT = 640, 480
 FRAME_COUNT = 36
 BACKGROUND = (7, 10, 25)
-SUN = (255, 190, 45)
-PLANET = (55, 145, 245)
-MOON = (220, 225, 235)
+SUN = (255, 174, 55)
+PLANET = (75, 145, 225)
+MOON = (188, 190, 195)
 ORBIT = (55, 65, 95)
 
 
-def draw_filled_body(canvas, cx, cy, rx, ry, colour):
-    """Draw a filled ellipse: scanline fill of an ellipse-shaped polygon
-    approximated by sampled perimeter points, then midpoint ellipse outline.
-    """
-    vertices = []
-    steps = max(36, 4 * max(rx, ry))
-    import math
-    for i in range(steps):
-        angle = 2 * math.pi * i / steps
-        vertices.append((cx + rx * math.cos(angle),
-                         cy + ry * math.sin(angle)))
-    canvas.fill_polygon(vertices, colour)
-    canvas.draw_ellipse(cx, cy, rx, ry, colour)
+def draw_shaded_body(canvas, cx, cy, radius, base_colour, body_type):
+    """Plot a filled sphere with smooth light shading and no surface patterns."""
+    light_x, light_y, light_z = -0.52, 0.58, 0.63
+    light_length = math.sqrt(light_x ** 2 + light_y ** 2 + light_z ** 2)
+    light_x, light_y, light_z = (
+        light_x / light_length, light_y / light_length, light_z / light_length
+    )
+
+    for dy in range(-radius, radius + 1):
+        for dx in range(-radius, radius + 1):
+            nx, ny = dx / radius, dy / radius
+            distance_squared = nx * nx + ny * ny
+            if distance_squared > 1.0:
+                continue
+
+            nz = math.sqrt(1.0 - distance_squared)
+            diffuse = max(0.0, nx * light_x + ny * light_y + nz * light_z)
+            shade = 0.22 + 0.78 * diffuse
+
+            if body_type == "sun":
+                # A smooth warm gradient gives the Sun a softly glowing center.
+                shade = 0.72 + 0.28 * diffuse
+                core = max(0.0, 1.0 - distance_squared) * 0.20
+                colour = (255, min(255, round(base_colour[1] + 65 * core)),
+                          min(255, round(base_colour[2] + 85 * core)))
+            elif body_type == "planet":
+                shade *= 0.72 + 0.28 * nz
+                colour = base_colour
+            else:
+                shade *= 0.70 + 0.30 * nz
+                colour = base_colour
+
+            rgb = tuple(
+                max(0, min(255, round(channel * shade)))
+                for channel in colour
+            )
+            canvas.set_pixel(cx + dx, cy + dy, rgb)
 
 
 def make_frame(frame_number):
@@ -54,10 +78,10 @@ def make_frame(frame_number):
     mx, my = apply_matrix(moon_matrix, (0, 0))
     mx, my = round(cx + mx), round(cy + my)
 
-    # Filled elliptical bodies use our own polygon scanline fill and ellipse.
-    draw_filled_body(canvas, cx, cy, 22, 22, SUN)
-    draw_filled_body(canvas, px, py, 10, 10, PLANET)
-    draw_filled_body(canvas, mx, my, 5, 5, MOON)
+    # Filled spheres use smooth solid-colour lighting plotted pixel by pixel.
+    draw_shaded_body(canvas, cx, cy, 24, SUN, "sun")
+    draw_shaded_body(canvas, px, py, 13, PLANET, "planet")
+    draw_shaded_body(canvas, mx, my, 8, MOON, "moon")
     return canvas
 
 
@@ -65,22 +89,17 @@ def generate_frames(frame_count=FRAME_COUNT, output_root="output"):
     if frame_count < 36:
         raise ValueError("The assignment requires at least 36 frames.")
     root = Path(output_root)
-    ppm_dir, png_dir = root / "ppm", root / "png"
-    ppm_dir.mkdir(parents=True, exist_ok=True)
+    png_dir = root / "png"
     png_dir.mkdir(parents=True, exist_ok=True)
 
-    for old in ppm_dir.glob("frame_*.ppm"):
-        old.unlink()
     for old in png_dir.glob("frame_*.png"):
         old.unlink()
 
     for index in range(frame_count):
         canvas = make_frame(index)
         filename = f"frame_{index + 1:03d}"
-        canvas.save_ppm(ppm_dir / f"{filename}.ppm")
         canvas.save_png(png_dir / f"{filename}.png")
 
-    print(f"Generated {frame_count} PPM frames in {ppm_dir}")
     print(f"Generated {frame_count} PNG frames in {png_dir}")
 
 

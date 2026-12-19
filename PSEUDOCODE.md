@@ -209,7 +209,7 @@ ALGORITHM MakeFrame(frame_number)
 END
 ```
 
-Filled bodies are approximated by sampling points around an ellipse, filling the resulting polygon with the scanline algorithm, then drawing the midpoint ellipse outline.
+The Sun, planet, and moon are filled by plotting pixels inside a circular boundary. Each pixel is shaded from the hemisphere surface normal and a fixed light direction. The colors vary smoothly across each sphere; no surface patterns are added.
 
 ### Generate frames
 
@@ -217,11 +217,11 @@ Filled bodies are approximated by sampling points around an ellipse, filling the
 ALGORITHM GenerateFrames(frame_count, output_root)
     IF frame_count is less than 36
         REPORT that at least 36 frames are required
-    Create output/ppm and output/png directories
+    Create the output/png directory
     Remove old generated frame files from those directories
     FOR each frame index from 0 to frame_count - 1
         canvas ← MakeFrame(index)
-        Save matching numbered PPM and PNG files
+        Save a numbered PNG file
     REPORT the number and locations of generated frames
 END
 ```
