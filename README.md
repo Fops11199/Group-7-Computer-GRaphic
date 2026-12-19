@@ -34,7 +34,8 @@ The main algorithms are implemented in Python. Pixels are plotted manually; draw
 | `output/png/` | Generated PNG animation frames. |
 | `animations/` | Animated GIF and MP4 playback files. |
 | `PSEUDOCODE.md` | Pseudocode for the implemented algorithms. |
-| `COME5101_Task4_Documentation.docx` | Detailed Task 4 implementation report. |
+| `COME5101_Task4_Documentation.docx` | Detailed Task 4 documentation. |
+| `Task4_Report_Section.docx` | Two-page Task 4 section for the group report. |
 
 ## 4. How the Animation Works
 
